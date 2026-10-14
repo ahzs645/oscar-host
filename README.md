@@ -12,7 +12,7 @@ not interchangeable with every OSCAR distribution.
 
 ## Independent build and Webforms integration
 
-This repository is `ahzs645/oscar-host` (private, like Webforms). Webforms pins
+This repository is public at `ahzs645/oscar-host`. Webforms pins
 it as the `hosts/oscar` Git submodule. The neutral `@webforms/host-browser`
 workspace package lives in `packages/host-browser` and remains shared with
 AlayaCare. Neither package imports source from its embedding application.
