@@ -1,4 +1,4 @@
-# OSCAR / CARLOS host emulator
+# oscar-host — OSCAR / CARLOS emulator
 
 Open **Help → Host emulators → OSCAR / CARLOS → Explore**, or
 `/tutorial/host/oscar/`. This independently built repository implements the shared
