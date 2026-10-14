@@ -1,0 +1,31 @@
+import { test, expect } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import JSZip from 'jszip';
+
+test('standalone host imports a ZIP, validates, saves and retains original copies', async ({ page }) => {
+  const html = await readFile(new URL('../../fixtures/training-intake.html', import.meta.url), 'utf8');
+  const zip = new JSZip().file('eform.properties', 'form.name=Standalone imported intake\nform.htmlFilename=intake.html\n').file('intake.html', html);
+  await page.goto('/');
+  await page.locator('[data-tutorial-id="host.oscar.nav.manage-eforms"]').click();
+  await page.locator('#oscar-import-file').setInputFiles({ name: 'intake.zip', mimeType: 'application/zip', buffer: Buffer.from(await zip.generateAsync({ type: 'uint8array' })) });
+  await page.locator('[data-tutorial-id="host.oscar.import"]').click();
+  await expect(page.getByRole('status')).toContainText('eForm imported locally');
+  await page.locator('[data-tutorial-id="host.oscar.browser.tab.main"]').click();
+  await page.locator('[data-tutorial-id="host.oscar.patient.oscar-1001"]').click();
+  await page.locator('[data-tutorial-id="host.oscar.nav.add-eform"]').click();
+  await page.getByRole('button', { name: 'Standalone imported intake', exact: true }).click();
+  const frame = page.frameLocator('iframe[title="OSCAR eForm"]');
+  const save = page.locator('[data-tutorial-id="host.oscar.submit"]');
+  await expect(save).toBeEnabled();
+  await expect(frame.locator('#dob')).toHaveValue('1984-06-15');
+  await save.click(); await expect(frame.locator('#reason')).toHaveAttribute('aria-invalid', 'true');
+  await frame.locator('#reason').fill('Original'); await save.click();
+  await page.locator('[data-tutorial-id="host.oscar.saved.eform-1"]').click();
+  await expect(frame.locator('#reason')).toHaveValue('Original');
+  await frame.locator('#reason').fill('Edited'); await frame.locator('#dob').fill('');
+  await expect(save).toBeEnabled(); await save.click();
+  await expect(page.locator('[data-tutorial-id^="host.oscar.saved."]')).toHaveCount(2);
+  await page.locator('[data-tutorial-id="host.oscar.saved.eform-1"]').click();
+  await expect(frame.locator('#reason')).toHaveValue('Original');
+  await expect(frame.locator('#dob')).toHaveValue('1984-06-15');
+});

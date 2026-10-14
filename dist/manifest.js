@@ -1,0 +1,194 @@
+import { t as e } from "./upstream.generated-CRGBj90H.js";
+//#region src/host/manifest.ts
+var t = e.source.revision, n = "oscar-training-intake", r = {
+	schedule: "Schedule",
+	search: "Search",
+	"master-record": "Master Record",
+	echart: "eChart",
+	eforms: "eForms",
+	"add-eform": "Add eForm",
+	"manage-eforms": "Manage eForms"
+};
+function i(e) {
+	let t = [
+		"master-record",
+		"echart",
+		"eforms",
+		"add-eform"
+	].includes(e);
+	return {
+		page: e,
+		patient: t ? "oscar-1001" : null,
+		patientBanner: t,
+		form: null,
+		saved: 0,
+		notes: 0,
+		searchResults: 0,
+		browserTab: "main",
+		browserTabs: 1,
+		browserCanGoBack: !1,
+		browserCanGoForward: !1,
+		interface: "current-source",
+		searchMode: "name",
+		patientStatus: "active"
+	};
+}
+var a = {
+	contractVersion: 1,
+	id: "oscar",
+	label: "OSCAR / CARLOS",
+	description: "OSCAR / CARLOS workflows with a source-inferred current interface and a January 2026 screenshot reference: schedule, patient search, Master Record, eChart and local eForms.",
+	defaultFixture: "schedule",
+	fixtures: Object.entries(r).map(([e, t]) => ({
+		id: e,
+		label: t,
+		initialState: i(e)
+	})),
+	snapshotPaths: [
+		"host.page",
+		"host.patient",
+		"host.patientBanner",
+		"host.form",
+		"host.saved",
+		"host.notes",
+		"host.searchResults",
+		"host.interface",
+		"host.searchMode",
+		"host.patientStatus",
+		"host.browserTab",
+		"host.browserTabs",
+		"host.browserCanGoBack",
+		"host.browserCanGoForward"
+	],
+	actions: {
+		"host.oscar.switchBrowserTab": {
+			label: "Switch browser tab",
+			anchor: "host.oscar.browser.tab.{tab}",
+			learner: !0
+		},
+		"host.oscar.closeBrowserTab": {
+			label: "Close browser tab",
+			anchor: "host.oscar.browser.close.{tab}",
+			learner: !0
+		},
+		"host.oscar.browserBack": {
+			label: "Browser back",
+			anchor: "host.oscar.browser.back",
+			learner: !0
+		},
+		"host.oscar.browserForward": {
+			label: "Browser forward",
+			anchor: "host.oscar.browser.forward",
+			learner: !0
+		},
+		"host.oscar.browserReload": {
+			label: "Reload this browser tab",
+			anchor: "host.oscar.browser.reload",
+			learner: !0
+		},
+		"host.oscar.navigate": {
+			label: "Open an OSCAR page",
+			anchor: "host.oscar.nav.{page}",
+			outcome: {
+				path: "host.page",
+				arg: "page"
+			}
+		},
+		"host.oscar.search": {
+			label: "Search the synthetic patient roster",
+			anchor: "host.oscar.search",
+			learner: !0
+		},
+		"host.oscar.selectInterface": {
+			label: "Select the dated interface reference",
+			anchor: "host.oscar.interface",
+			outcome: {
+				path: "host.interface",
+				arg: "interface"
+			}
+		},
+		"host.oscar.selectSearchMode": {
+			label: "Select the patient search field",
+			anchor: "host.oscar.search-mode",
+			outcome: {
+				path: "host.searchMode",
+				arg: "mode"
+			}
+		},
+		"host.oscar.filterPatients": {
+			label: "Search by patient status",
+			anchor: "host.oscar.filter.{status}",
+			outcome: {
+				path: "host.patientStatus",
+				arg: "status"
+			}
+		},
+		"host.oscar.openPatient": {
+			label: "Open a patient Master Record",
+			anchor: "host.oscar.patient.{patient}",
+			outcome: {
+				path: "host.patient",
+				arg: "patient"
+			}
+		},
+		"host.oscar.openEForm": {
+			label: "Start an eForm",
+			anchor: "host.oscar.eform.{form}",
+			outcome: {
+				path: "host.form",
+				arg: "form"
+			}
+		},
+		"host.oscar.submitEForm": {
+			label: "Submit the open eForm locally",
+			anchor: "host.oscar.submit",
+			learner: !0
+		},
+		"host.oscar.importEForm": {
+			label: "Import an eForm ZIP locally",
+			anchor: "host.oscar.import",
+			learner: !0
+		},
+		"host.oscar.reopenEForm": {
+			label: "Reopen a saved eForm",
+			anchor: "host.oscar.saved.{record}",
+			learner: !0
+		},
+		"host.oscar.closeEForm": {
+			label: "Close the eForm",
+			anchor: "host.oscar.close",
+			learner: !0
+		},
+		"host.oscar.saveNote": {
+			label: "Save an encounter note locally",
+			anchor: "host.oscar.save-note",
+			learner: !0
+		}
+	},
+	anchors: [
+		"host.oscar.browser.tab.{tab}",
+		"host.oscar.browser.close.{tab}",
+		"host.oscar.browser.back",
+		"host.oscar.browser.forward",
+		"host.oscar.browser.reload",
+		"host.oscar.desktop",
+		"host.oscar.nav.{page}",
+		"host.oscar.search",
+		"host.oscar.search-query",
+		"host.oscar.patient.{patient}",
+		"host.oscar.eform.{form}",
+		"host.oscar.saved.{record}",
+		"host.oscar.submit",
+		"host.oscar.close",
+		"host.oscar.save-note",
+		"host.oscar.note",
+		"host.oscar.interface",
+		"host.oscar.search-mode",
+		"host.oscar.filter.{status}",
+		"host.oscar.recent-patients",
+		"host.oscar.import",
+		"host.oscar.import-file"
+	]
+};
+//#endregion
+export { t as CARLOS_SOURCE_REVISION, r as OSCAR_PAGES, n as OSCAR_TRAINING_FORM, a as oscarHostManifest, i as oscarInitialState };

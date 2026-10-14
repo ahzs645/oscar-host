@@ -1,0 +1,57 @@
+name: webforms-oscar-live
+services:
+  db:
+    image: mariadb:11.8.8@sha256:24e76fcec8c003a0362d0dd53f4806e7e79458d7fdeaf47437760e19496f5a9c
+    environment:
+      MARIADB_ROOT_PASSWORD: ${OSCAR_DB_PASSWORD:?Run prepare.mjs first}
+      TZ: America/Toronto
+    volumes:
+      - database:/var/lib/mysql
+      - ${OSCAR_LIVE_DIR:?}/database:/database:ro
+      - ${OSCAR_LIVE_DIR}/db-scripts:/scripts:ro
+      - ${OSCAR_LIVE_DIR}/db-scripts/populate_db.sh:/docker-entrypoint-initdb.d/populate_db.sh:ro
+      - ${OSCAR_LIVE_DIR}/my.cnf:/etc/mysql/my.cnf:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MARIADB_ROOT_PASSWORD mariadb -u root -h 127.0.0.1 -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 30
+      start_period: 60s
+    mem_limit: 2g
+  drugref:
+    image: tomcat:11.0.24-jdk25-temurin@sha256:6d673ad42da6498f05755cae67f85f2128bdfd88943c9bdb22e0965f8d4c3182
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: America/Toronto
+      CATALINA_OPTS: -Xms128m -Xmx512m -Dhibernate.dialect=org.hibernate.dialect.MariaDBDialect
+    volumes:
+      - ${OSCAR_LIVE_DIR}/drugref-package/usr/share/carlos-emr/webapp/drugref2:/usr/local/tomcat/webapps/drugref2:ro
+      - ${OSCAR_LIVE_DIR}/drugref2.properties:/root/drugref2.properties:ro
+      - ${OSCAR_SOURCE_DIR}/.devcontainer/drugref/drugref2.xml:/usr/local/tomcat/conf/Catalina/localhost/drugref2.xml:ro
+    mem_limit: 1g
+  carlos:
+    image: tomcat:11.0.24-jdk25-temurin@sha256:6d673ad42da6498f05755cae67f85f2128bdfd88943c9bdb22e0965f8d4c3182
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: America/Toronto
+      CATALINA_OPTS: -Xms256m -Xmx1536m --add-opens=java.base/java.net=ALL-UNNAMED -Djava.awt.headless=true -Dcarlos_override_properties=/root/carlos.properties
+    ports:
+      - "127.0.0.1:${OSCAR_HTTP_PORT:-8080}:8080"
+    volumes:
+      - ${OSCAR_LIVE_DIR:?}/carlos.war:/usr/local/tomcat/webapps/carlos.war:ro
+      - ${OSCAR_LIVE_DIR}/carlos.properties:/root/carlos.properties
+      - ${OSCAR_SOURCE_DIR}/.devcontainer/development/config/tomcat/conf/server.xml:/usr/local/tomcat/conf/server.xml:ro
+      - ${OSCAR_SOURCE_DIR}/.devcontainer/db/db_data:/db-data:ro
+      - ./start-tomcat.sh:/start-tomcat.sh:ro
+      - documents:/var/lib/CarlosDocument
+    command: ["bash", "/start-tomcat.sh"]
+    mem_limit: 3g
+volumes:
+  database:
+  documents:

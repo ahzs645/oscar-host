@@ -1,0 +1,3 @@
+# OSCAR host repository
+
+Keep this repo buildable without Webforms or any parent directory. Never import from the embedding application's paths. Webforms supplies its shared UI primitives through the `ui` adapter; standalone screens use this repo's shared controls. Keep browser code generic and patient-independent. Data APIs simulate only reviewed workflows; do not describe them as generated SQL or full CARLOS database emulation. Keep all patient answers, template HTML and typed text out of tutorial actions/state. Do not commit runtime credentials, databases or clinical data. Build library outputs and declarations before integration checks.

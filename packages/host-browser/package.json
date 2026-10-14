@@ -1,0 +1,24 @@
+{
+  "name": "@webforms/host-browser",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./browser.css": "./dist/browser.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^18.3.0 || ^19.0.0"
+  },
+  "main": "dist/index.js",
+  "types": "dist/types/index.d.ts",
+  "scripts": {
+    "build": "node ../../scripts/clean-browser.mjs && tsc -p tsconfig.json && vite build && node ../../scripts/finish-browser.mjs"
+  }
+}
