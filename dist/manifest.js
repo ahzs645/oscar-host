@@ -7,7 +7,8 @@ var t = e.source.revision, n = "oscar-training-intake", r = {
 	echart: "eChart",
 	eforms: "eForms",
 	"add-eform": "Add eForm",
-	"manage-eforms": "Manage eForms"
+	"manage-eforms": "Manage eForms",
+	lfp: "LFP Practice Day"
 };
 function i(e) {
 	let t = [
@@ -37,7 +38,7 @@ var a = {
 	contractVersion: 1,
 	id: "oscar",
 	label: "OSCAR / CARLOS",
-	description: "OSCAR / CARLOS workflows with a source-inferred current interface and a January 2026 screenshot reference: schedule, patient search, Master Record, eChart and local eForms.",
+	description: "OSCAR / CARLOS workflows with a source-inferred current interface and a January 2026 screenshot reference: schedule, patient search, Master Record, eChart, local eForms and a fictional BC LFP practice day.",
 	defaultFixture: "schedule",
 	fixtures: Object.entries(r).map(([e, t]) => ({
 		id: e,

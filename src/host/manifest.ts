@@ -7,7 +7,7 @@ export const OSCAR_TRAINING_FORM = 'oscar-training-intake';
 export const OSCAR_PAGES = {
   schedule: 'Schedule', search: 'Search', 'master-record': 'Master Record',
   echart: 'eChart', eforms: 'eForms', 'add-eform': 'Add eForm',
-  'manage-eforms': 'Manage eForms',
+  'manage-eforms': 'Manage eForms', lfp: 'LFP Practice Day',
 } as const;
 export type OscarPage = keyof typeof OSCAR_PAGES;
 
@@ -21,7 +21,7 @@ export const oscarHostManifest: HostEmulatorManifest = {
   contractVersion: 1,
   id: 'oscar',
   label: 'OSCAR / CARLOS',
-  description: 'OSCAR / CARLOS workflows with a source-inferred current interface and a January 2026 screenshot reference: schedule, patient search, Master Record, eChart and local eForms.',
+  description: 'OSCAR / CARLOS workflows with a source-inferred current interface and a January 2026 screenshot reference: schedule, patient search, Master Record, eChart, local eForms and a fictional BC LFP practice day.',
   defaultFixture: 'schedule',
   fixtures: Object.entries(OSCAR_PAGES).map(([id, label]) => ({
     id, label, initialState: oscarInitialState(id as OscarPage),

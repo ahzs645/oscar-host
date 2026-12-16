@@ -7,6 +7,8 @@ import { OscarUiProvider, useOscarUi } from './ui';
 import { createOscarDataEngine, type OscarSavedForm } from '../data/engine';
 import type { HostEncounterForm, HostOscarEFormSlot, HostOscarEFormValues, HostPatient, HostRecord, HostShellProps } from './types';
 import { OSCAR_PAGES, OSCAR_TRAINING_FORM, type OscarPage } from './manifest';
+import { LfpPractice } from './LfpPractice';
+import { initialPractice } from './lfp';
 import { OscarInterface } from './Interface';
 import { matchesOscarPatient, OSCAR_INTERFACE_VERSIONS, OSCAR_SEARCH_MODES } from './interface-evidence';
 import './oscar.css';
@@ -32,6 +34,7 @@ function titleFor(view: View) { return `${view.form?.name ?? OSCAR_PAGES[view.pa
 function urlFor(view: View, saved: SavedForm[]) {
   const chart = encodeURIComponent(view.patient ?? '');
   const route = view.form ? (saved.some(record => record.id === view.form!.id) ? `eform/efmshowform_data?fdid=${encodeURIComponent(view.form.id)}` : `eform/efmformadd_data?demographic_no=${chart}&fid=${encodeURIComponent(view.form.presetKey)}`)
+    : view.page === 'lfp' ? 'training/lfp-practice-day'
     : view.page === 'schedule' ? 'provider/providercontrol.jsp?displaymode=day'
       : view.page === 'search' ? 'demographic/search.jsp'
         : view.page === 'manage-eforms' ? 'eform/efmformmanager'
@@ -75,6 +78,7 @@ function OscarShellBody(props: HostShellProps) {
   const appearanceRef = useRef(appearance);
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const draftsRef = useRef(drafts);
+  const [practice, setPractice] = useState(initialPractice);
   const [forms, setForms] = useState(SAMPLE_FORMS);
   const [engine] = useState(() => createOscarDataEngine(roster));
   useEffect(() => engine.replacePatients(roster), [engine, roster]);
@@ -180,7 +184,10 @@ function OscarShellBody(props: HostShellProps) {
         const page = args.page as OscarPage;
         const chart = patientPages.has(page) ? current.view.patient ?? activeRef.current?.chart ?? null : null;
         if (patientPages.has(page) && !chart) return false;
-        if (page === 'manage-eforms') {
+        if (page === 'lfp') {
+          commit(openTab(browserRef.current, 'billing', viewFor(page)));
+          updateView({ page, patient: null, form: null });
+        } else if (page === 'manage-eforms') {
           commit(openTab(browserRef.current, 'eform-manager', viewFor(page)));
           updateView({ page, patient: null, form: null });
         } else if (page === 'schedule' || page === 'search') {
@@ -292,6 +299,7 @@ function OscarShellBody(props: HostShellProps) {
       query={draft.query} searched={draft.searched} notice={draft.notice} formError={formError} loadingForms={loadingForms}
       onQuery={query => updateDraft({ query })} onNote={note => updateDraft({ note })} perform={perform}
       onImport={props.importOscarEForm ? importPackage : undefined}>
+      {view.page === 'lfp' && <LfpPractice practice={practice} update={setPractice} />}
       {browser.tabs.map(entry => { const form = formFor(entry); return form && <OscarFormWindow key={`${entry.id}:${entry.reload ?? 0}`}
         tabId={entry.id} form={form} hidden={entry.id !== tab.id || !view.form} render={props.oscarEFormSlot} save={save} register={register} perform={perform} />; })}
     </OscarInterface>
