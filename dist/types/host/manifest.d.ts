@@ -10,6 +10,7 @@ export declare const OSCAR_PAGES: {
     readonly eforms: "eForms";
     readonly 'add-eform': "Add eForm";
     readonly 'manage-eforms': "Manage eForms";
+    readonly lfp: "LFP Practice Day";
 };
 export type OscarPage = keyof typeof OSCAR_PAGES;
 export declare function oscarInitialState(page: OscarPage): HostRecord;

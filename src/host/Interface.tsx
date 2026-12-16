@@ -51,11 +51,11 @@ export function OscarInterface(props: Props) {
       {page === 'schedule' && <>
         <nav className="oscar-top-nav" aria-label="OSCAR main navigation"><span className="oscar-wordmark">OSCAR</span>{classic ? <>{link('schedule')}
           {classic && <>{unavailable('Caseload')}{unavailable('Resources')}</>}{link('search')}{unavailable('Report')}
-          {classic && unavailable('Billing')}{unavailable('Inbox')}{unavailable('Msg')}{unavailable('Consultations')}
+          {classic && link('lfp')}{unavailable('Inbox')}{unavailable('Msg')}{unavailable('Consultations')}
           {unavailable('eDoc')}{unavailable('Tickler')}{unavailable('Administration')}</> : upstream.navigation.filter(row => !['global.menu', 'provider.appointmentProviderAdminDay.viewLabReports'].includes(row.key)).map(row => <span key={row.key}>{row.target ? link(row.target as OscarPage, row.label) : unavailable(row.label)}</span>)}
         </nav>
         <div className="oscar-schedule-date"><strong>{scheduleDate}</strong><span>Calendar</span><span>All</span><strong>Today</strong><span>Month</span><span className="oscar-schedule-group">Group: Training clinic</span></div>
-        <section className="oscar-schedule"><div className="oscar-provider-heading"><h1>Schedule</h1><strong>Training provider</strong><span>Sample appointments</span></div>
+        <section className="oscar-schedule"><div className="oscar-provider-heading"><h1>Schedule</h1><strong>Training provider</strong><span>Sample appointments</span>{!classic && link('lfp')}</div>
           <table aria-label="Provider appointment schedule" className="oscar-schedule-grid"><tbody>
             {Array.from({ length: 44 }, (_, index) => {
               const item = index >= 4 ? roster[index - 4] : undefined;

@@ -261,3 +261,22 @@ the pinned revision: `WEB-INF/jsp/eform/efmformslistadd.jsp` lines 116–120 and
 opener-refresh code updates the chart's eForms list. Displayed URLs use a
 training-only `.invalid` host and synthetic identifiers. No live OSCAR server
 is contacted. The browser chrome is independent of the generated OSCAR layout.
+
+## BC LFP Practice Day
+
+Choose **LFP Practice Day** on the schedule or start the `lfp` fixture. The training
+extension uses the same fictional 15 September 2026 case as the MOIS simulator.
+Open **B** next to a visit, inspect the service, diagnosis and chart, compare
+the separate **Time record**, then choose **Review bills** and **Save Bill**.
+**Billing History** reopens the session’s single held set. A restart clears it.
+Only the fixed case is used. No chart, invoice or panel data is sent to an insurer,
+the Ministry or the tutorial recorder. Existing patient charts remain separate.
+
+The [OSCAR Galaxy encounter guide](https://oscargalaxy.org/knowledge-base/encounter-billing-bc/)
+describes the B shortcut and bill review. [OSCAR BC’s workshop](https://oscarbc.ca/wp-content/uploads/OC2024_JY_BillingForm_Nov2024.pdf)
+illustrates local configuration. The paired day, calculated lines, wrong-PHN
+exercise, batch hold and panel checklist are training additions. They do not
+certify an OSCAR or CARLOS installation. For rule review, use the applicable
+[BC LFP schedule](https://www2.gov.bc.ca/gov/content/health/practitioner-professional-resources/msp/physicians/longitudinal-family-physician-lfp-payment-model).
+The case assumes enrolled providers and eligible visits and uses §§30–33,
+45–47 and 54 of the 1 September 2026 schedule before limits or adjustments.

@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('rehearse a visit, restore the PHN and keep a single batch across tabs', async ({ page }) => {
+  const button = (name: string) => page.getByRole('button', { name, exact: true });
+  await page.goto('/');
+  await button('LFP Practice Day').click();
+  await expect(page.getByText(/5 time units/)).toContainText('$212.50');
+  await button('B · Phone visit').click();
+  await expect(page.getByText('98032')).toBeVisible();
+  await button('Try the wrong PHN').click();
+  await expect(page.getByRole('alert')).toContainText('generic time PHN');
+  await expect(button('Check bill and review day')).toBeDisabled();
+  await button('Restore correct PHN').click();
+  await button('Check bill and review day').click();
+  await button('Save Bill · Hold 5 drafts').click();
+  await expect(page.getByRole('cell', { name: 'Held', exact: true })).toHaveCount(5);
+  await button('98010').click();
+  await expect(page.getByText('09:00–09:50')).toBeVisible();
+  await page.locator('[data-tutorial-id="host.oscar.browser.tab.main"]').click();
+  await button('LFP Practice Day').click();
+  await button('Billing History (5)').click();
+  await expect(button('5 bills held')).toBeDisabled();
+  await button('Appointments').click();
+  await expect(button('Locum')).toBeDisabled();
+  await page.reload();
+  await button('LFP Practice Day').click();
+  await button('Locum').click();
+  await page.getByLabel('Replace phone visit with an ICBC report').check();
+  await page.getByLabel('Replace clinical review with ordering supplies').check();
+  await expect(page.getByText(/2 time units/)).toContainText('$90.00');
+  await button('Review bills').click();
+  await button('98040').click();
+  await expect(page.getByText('40881', { exact: true })).toBeVisible();
+});
